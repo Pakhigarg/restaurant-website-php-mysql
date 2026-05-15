@@ -8,7 +8,6 @@
     include "Includes/templates/navbar.php";
 
 
-    //Getting website settings
 
     $stmt_web_settings = $con->prepare("SELECT * FROM website_settings");
     $stmt_web_settings->execute();

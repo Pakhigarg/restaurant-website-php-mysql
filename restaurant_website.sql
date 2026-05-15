@@ -11,22 +11,6 @@ SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
 
-
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8mb4 */;
-
---
--- Database: `restaurant_website`
---
-
--- --------------------------------------------------------
-
---
--- Table structure for table `clients`
---
-
 CREATE TABLE `clients` (
   `client_id` int(5) NOT NULL,
   `client_name` varchar(50) NOT NULL,
@@ -34,9 +18,7 @@ CREATE TABLE `clients` (
   `client_email` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
---
--- Dumping data for table `clients`
---
+
 
 INSERT INTO `clients` (`client_id`, `client_name`, `client_phone`, `client_email`) VALUES
 (9, 'Clinet 1', '02020202020', 'client1@gmail.com'),
@@ -49,11 +31,7 @@ INSERT INTO `clients` (`client_id`, `client_name`, `client_phone`, `client_email
 (18, 'Client 12', '02920320', 'client12@yahoo.fr'),
 (19, 'Test', '1034304300', 'test@gmail.com');
 
--- --------------------------------------------------------
 
---
--- Table structure for table `image_gallery`
---
 
 CREATE TABLE `image_gallery` (
   `image_id` int(2) NOT NULL,
@@ -61,9 +39,7 @@ CREATE TABLE `image_gallery` (
   `image` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
---
--- Dumping data for table `image_gallery`
---
+
 
 INSERT INTO `image_gallery` (`image_id`, `image_name`, `image`) VALUES
 (1, 'Moroccan Tajine', '58146_Moroccan Chicken Tagine.jpeg'),
@@ -72,11 +48,8 @@ INSERT INTO `image_gallery` (`image_id`, `image_name`, `image`) VALUES
 (4, 'Pizza', 'img_3.jpg'),
 (5, 'Burger', 'burger.jpeg');
 
--- --------------------------------------------------------
 
---
--- Table structure for table `in_order`
---
+
 
 CREATE TABLE `in_order` (
   `id` int(5) NOT NULL,
@@ -85,9 +58,7 @@ CREATE TABLE `in_order` (
   `quantity` int(3) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
---
--- Dumping data for table `in_order`
---
+
 
 INSERT INTO `in_order` (`id`, `order_id`, `menu_id`, `quantity`) VALUES
 (8, 10, 16, 1),
@@ -97,11 +68,6 @@ INSERT INTO `in_order` (`id`, `order_id`, `menu_id`, `quantity`) VALUES
 (12, 12, 12, 1),
 (13, 12, 16, 1);
 
--- --------------------------------------------------------
-
---
--- Table structure for table `menus`
---
 
 CREATE TABLE `menus` (
   `menu_id` int(5) NOT NULL,
@@ -112,9 +78,7 @@ CREATE TABLE `menus` (
   `category_id` int(3) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
---
--- Dumping data for table `menus`
---
+
 
 INSERT INTO `menus` (`menu_id`, `menu_name`, `menu_description`, `menu_price`, `menu_image`, `category_id`) VALUES
 (1, 'Moroccan Couscous', 'Moroccan couscous is a traditional dish consisting of fluffy semolina grains steamed to perfection, accompanied by a rich and aromatic stew of tender meat, vegetables, &amp; fragrant spices.', 14.00, '88737_couscous_meat.jpg', 8),
@@ -129,20 +93,13 @@ INSERT INTO `menus` (`menu_id`, `menu_name`, `menu_description`, `menu_price`, `
 (12, 'Moroccan Bissara', 'Bissara is a traditional Moroccan dish made from dried split fava beans (also known as broad beans) that are cooked and blended into a smooth and flavorful soup.', 10.00, '61959_Bissara.jpg', 8),
 (16, 'Couscous', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam posuere, lectus et mollis ultricies, justo arcu dignissim enim, eu eleifend lectus nulla.', 20.00, '76635_57738_w1024h768c1cx256cy192.jpg', 8);
 
--- --------------------------------------------------------
-
---
--- Table structure for table `menu_categories`
---
 
 CREATE TABLE `menu_categories` (
   `category_id` int(3) NOT NULL,
   `category_name` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
---
--- Dumping data for table `menu_categories`
---
+
 
 INSERT INTO `menu_categories` (`category_id`, `category_name`) VALUES
 (1, 'burgers'),
@@ -153,11 +110,7 @@ INSERT INTO `menu_categories` (`category_id`, `category_name`) VALUES
 (6, 'salads'),
 (8, 'Traditional Food');
 
--- --------------------------------------------------------
 
---
--- Table structure for table `placed_orders`
---
 
 CREATE TABLE `placed_orders` (
   `order_id` int(5) NOT NULL,
@@ -169,9 +122,7 @@ CREATE TABLE `placed_orders` (
   `cancellation_reason` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
---
--- Dumping data for table `placed_orders`
---
+
 
 INSERT INTO `placed_orders` (`order_id`, `order_time`, `client_id`, `delivery_address`, `delivered`, `canceled`, `cancellation_reason`) VALUES
 (7, '2020-06-22 12:01:00', 9, 'Bloc A Nr 80000 Hay ElAgadir', 0, 1, 'Sorry! I changed my mind!'),
@@ -181,11 +132,6 @@ INSERT INTO `placed_orders` (`order_id`, `order_time`, `client_id`, `delivery_ad
 (11, '2023-10-30 20:09:00', 18, 'Test testst asds', 0, 0, NULL),
 (12, '2023-10-30 21:46:00', 19, 'tests sd', 0, 0, NULL);
 
--- --------------------------------------------------------
-
---
--- Table structure for table `reservations`
---
 
 CREATE TABLE `reservations` (
   `reservation_id` int(5) NOT NULL,
@@ -199,9 +145,7 @@ CREATE TABLE `reservations` (
   `cancellation_reason` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
---
--- Dumping data for table `reservations`
---
+
 
 INSERT INTO `reservations` (`reservation_id`, `date_created`, `client_id`, `selected_time`, `nbr_guests`, `table_id`, `liberated`, `canceled`, `cancellation_reason`) VALUES
 (1, '2020-07-18 09:07:00', 13, '2020-07-30 09:07:00', 0, 1, 0, 0, NULL),
@@ -209,19 +153,13 @@ INSERT INTO `reservations` (`reservation_id`, `date_created`, `client_id`, `sele
 (3, '2023-07-01 04:01:00', 15, '2023-07-02 05:00:00', 2, 1, 0, 0, NULL),
 (4, '2023-10-30 20:03:00', 17, '2023-11-08 20:03:00', 1, 1, 0, 0, NULL);
 
--- --------------------------------------------------------
 
---
--- Table structure for table `tables`
---
 
 CREATE TABLE `tables` (
   `table_id` int(3) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
---
--- Dumping data for table `tables`
---
+
 
 INSERT INTO `tables` (`table_id`) VALUES
 (1);
